@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: transit
+    database: workspace
+    schema: transit
+    tables:
+      - name: silver_stop_delays
