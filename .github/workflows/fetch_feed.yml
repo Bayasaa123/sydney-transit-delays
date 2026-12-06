@@ -1,0 +1,27 @@
+name: Fetch bus feed
+
+on:
+  schedule:
+    - cron: "*/30 19-23,0-11 * * *"   # every 30 min, 6am–11pm Sydney (UTC)
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r requirements.txt
+      - name: Fetch feed
+        env:
+          TFNSW_API_KEY: ${{ secrets.TFNSW_API_KEY }}
+        run: python src/fetch_feed.py
+      - uses: databricks/setup-cli@main
+      - name: Upload to volume
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: databricks fs cp -r landing/buses dbfs:/Volumes/workspace/transit/landing/buses
