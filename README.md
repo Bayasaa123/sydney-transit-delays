@@ -5,7 +5,8 @@ An end-to-end data pipeline that ingests **real-time GTFS-realtime feeds** from 
 - **Punctuality** – daily on-time % by route and mode
 - **Live now** – which routes are running late *right now* (e.g. "T1 is delayed")
 
-![Live now dashboard](docs/live_now.png)
+<img width="701" height="364" alt="image" src="https://github.com/user-attachments/assets/66a0626f-c12e-464c-81be-66a8fe879719" />
+
 
 ---
 
