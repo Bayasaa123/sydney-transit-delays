@@ -1,7 +1,7 @@
-import os
 import json
-from pathlib import Path
+import os
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
@@ -46,7 +46,6 @@ out_dir = Path("landing/buses")
 out_dir.mkdir(parents=True, exist_ok=True)
 file_name = out_dir / f"trip_updates_{feed.header.timestamp}.jsonl"
 with open(file_name, "w") as f:
-    for row in rows:
-        f.write(json.dumps(row) + "\n")
+    f.writelines(json.dumps(row) + "\n" for row in rows)
 
 print("Saved", len(rows), "rows to", file_name)
