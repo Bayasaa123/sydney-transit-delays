@@ -24,4 +24,4 @@ jobs:
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
-        run: databricks fs cp -r landing/buses dbfs:/Volumes/workspace/transit/landing/buses
+        run: databricks fs cp -r landing/trip_updates dbfs:/Volumes/workspace/transit/landing/trip_updates
