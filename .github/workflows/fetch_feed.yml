@@ -2,7 +2,7 @@ name: Fetch bus feed
 
 on:
   schedule:
-    - cron: "*/30 19-23,0-11 * * *"   # every 30 min, 6am–11pm Sydney (UTC)
+    - cron: "7,37 19-23,0-11 * * *" # :07 and :37 past the hour, avoiding the busy :00/:30
   workflow_dispatch:
 
 jobs:
