@@ -6,3 +6,4 @@ sources:
     schema: transit
     tables:
       - name: silver_stop_delays
+      - name: dim_routes
